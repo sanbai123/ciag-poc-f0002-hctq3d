@@ -1,10 +1,10 @@
 name: PoC PR Builder
 on:
-  pull_request_target:
+  pull_request:
     branches: [ master ]
     types: [ opened, reopened, synchronize ]
 jobs:
   build-and-analyze:
     runs-on: ubuntu-latest
     steps:
-    - run: echo hello-minimal
+    - run: echo hello-pr-event
