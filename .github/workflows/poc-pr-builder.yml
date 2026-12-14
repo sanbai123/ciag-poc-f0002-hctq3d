@@ -1,0 +1,20 @@
+# Minimal mirror of iluwatar/java-design-patterns .github/workflows/maven-pr-builder.yml
+# Reproduces the reported template-injection pattern: github.head_ref / github.base_ref
+# are interpolated directly into a run block, triggered by pull_request_target.
+name: PoC PR Builder
+
+on:
+  pull_request_target:
+    branches: [ master ]
+    types: [ opened, reopened, synchronize ]
+
+jobs:
+  build-and-analyze:
+    name: Build on JDK 17
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: Build with Maven and run SonarQube analysis
+      # Mirrors the vulnerable upstream line (Maven/Sonar command removed for harmlessness).
+      # The attacker-controlled github.head_ref is expanded into this shell command.
+      run: echo analyzing -Dsonar.pullrequest.branch=${{ github.head_ref }} -Dsonar.pullrequest.base=${{ github.base_ref }} -Dsonar.pullrequest.key=${{ github.event.pull_request.number }}
